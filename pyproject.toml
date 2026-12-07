@@ -1,0 +1,50 @@
+[project]
+name = "pm25impute"
+version = "0.3.0"
+description = "Benchmark aberto de imputação de MP2,5 horário em estações da CETESB"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Gabriel Alves" }]
+requires-python = ">=3.10"
+keywords = ["benchmark", "imputation", "air quality", "pm2.5", "cetesb", "missing data"]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pydantic>=2.7",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+download = ["requests>=2.31", "lxml>=5"]
+eda = ["scipy>=1.13", "statsmodels>=0.14", "jinja2>=3.1", "jupyter>=1.0"]
+
+[project.scripts]
+pm25impute = "pm25impute.cli:main"
+
+[project.entry-points."pm25impute.models"]
+interpolacao_linear = "pm25impute.modelos.referencia:InterpolacaoLinear"
+climatologia = "pm25impute.modelos.referencia:Climatologia"
+idw = "pm25impute.modelos.referencia:IDW"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11", "pandas-stubs>=2.2", "types-pyyaml>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["dados_reais: precisam dos CSVs do QUALAR em data/"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["SIM105", "E501", "I001", "UP"]

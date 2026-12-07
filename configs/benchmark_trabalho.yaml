@@ -1,0 +1,16 @@
+dados:
+  fonte: local
+  pasta: data
+tarefa:
+  inicio_teste: "2022-01-01"
+  frac_gabarito: 0.15
+  seed: 1
+modelos:
+  - name: interpolacao_linear
+  - name: climatologia
+  - name: idw
+  - name: stackpso
+    kwargs: {trials_rf: 40, trials_gbm: 60, trials_mlp: 50, trials_lstm: 10, ajustar_pso: true, trials_pso: 100}
+referencia: interpolacao_linear
+n_boot: 1000
+saida: resultados

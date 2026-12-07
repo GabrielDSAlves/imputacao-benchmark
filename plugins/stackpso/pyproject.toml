@@ -1,0 +1,24 @@
+[project]
+name = "pm25impute-stackpso"
+version = "0.3.0"
+description = "Combinação de imputadores (RF, GBM, MLP, LSTM, IDW) com pesos otimizados por PSO, para o pm25impute"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Gabriel Alves" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pm25impute>=0.3,<0.4",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "optuna>=3.6",
+    "torch>=2.2",
+]
+
+[project.entry-points."pm25impute.models"]
+stackpso = "pm25impute_stackpso:StackPSO"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"

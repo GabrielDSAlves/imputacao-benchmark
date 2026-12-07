@@ -1,0 +1,21 @@
+dados:
+  fonte: sintetico
+  pasta: data
+  estacao_alvo: congonhas
+
+tarefa:
+  inicio_teste: "2022-01-01"
+  frac_gabarito: 0.15
+  tamanho_max: 168
+  seed: 1
+
+modelos:
+  - name: interpolacao_linear
+  - name: climatologia
+  - name: idw
+
+referencia: interpolacao_linear
+n_boot: 1000
+seed_boot: 1
+min_horas_dia: 18
+saida: resultados
