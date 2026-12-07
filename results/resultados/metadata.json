@@ -1,6 +1,21 @@
 {
-  "origem": "Saídas do notebook 02 (execução no Kaggle, GPU Tesla T4)",
   "pm25impute": "0.3.0",
+  "hash_dados": "sha256:103ccfbb3a96ea0586189017de7f6ef0194670a7103597bac36a8d31a0458a13",
+  "hash_gabarito": "sha256:f93461f84f51e2251682c33750b7d8d59a04b6cd32808d5091eaff6e77607753",
+  "horas_gabarito": 5859,
+  "lacunas_gabarito": 1936,
+  "dias_afetados": 1272,
+  "dias_perdidos_sem_imputar": 261,
+  "dias_acima_do_limite": 593,
+  "dados": {
+    "zeros_no_alvo": 567,
+    "csv_extras_antigo_corrigido": true,
+    "estacao_alvo": "congonhas"
+  },
+  "segundos_por_modelo": {
+    "interpolacao_linear": 0.0,
+    "stackpso": 7902.9
+  },
   "config": {
     "dados": {
       "fonte": "local",
@@ -37,16 +52,5 @@
     "min_horas_dia": 18,
     "limite_diario": 15.0,
     "saida": "/kaggle/working/resultados"
-  },
-  "horas_gabarito": 5859,
-  "lacunas_gabarito": 1936,
-  "hash_dados": "sha256:103ccfbb3a96…",
-  "hash_gabarito": "sha256:f93461f84f51…",
-  "dias_afetados": 1272,
-  "dias_perdidos_sem_imputar": 261,
-  "dias_acima_do_limite": 593,
-  "segundos_por_modelo": {
-    "interpolacao_linear": 0.0,
-    "stackpso": 8030.4
   }
 }

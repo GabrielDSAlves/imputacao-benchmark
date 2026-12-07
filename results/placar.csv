@@ -1,8 +1,0 @@
-modelo,rmse,rmse_ic_inf,rmse_ic_sup,mae,vies,nse,ganho_sobre_referencia_%
-stackpso,5.493,5.0,6.01,3.923,-0.013,0.786,37.27
-stackpso/MLP,5.65,5.2,6.13,4.079,-0.271,0.773,35.47
-stackpso/GBM,5.658,5.12,6.22,4.003,0.123,0.773,35.38
-stackpso/RF,5.676,5.17,6.18,4.046,0.105,0.771,35.18
-stackpso/LSTM,5.799,5.37,6.25,4.203,-0.215,0.761,33.78
-stackpso/IDW,7.561,7.06,8.15,5.333,0.079,0.594,13.64
-interpolacao_linear,8.756,7.81,9.65,6.066,-0.299,0.455,0.0

@@ -1,0 +1,226 @@
+{
+  "stackpso": {
+    "amostras_treino": 44583,
+    "selecao_atributos": {
+      "vizinhas": {
+        "rmse_sem_com": {
+          "RF": [
+            8.516868713354626,
+            6.747763535917272
+          ],
+          "GBM": [
+            8.532514698633223,
+            6.783829924341463
+          ]
+        },
+        "ganho_%": {
+          "RF": 20.771779359042597,
+          "GBM": 20.494365800176972
+        },
+        "entra": true
+      },
+      "extras": {
+        "rmse_sem_com": {
+          "RF": [
+            6.747763535917273,
+            6.156234410784252
+          ],
+          "GBM": [
+            6.783829924341463,
+            6.105328619855939
+          ]
+        },
+        "ganho_%": {
+          "RF": 8.766298966826646,
+          "GBM": 10.00174403032943
+        },
+        "entra": true
+      },
+      "mp10_vizinho": {
+        "rmse_sem_com": {
+          "RF": [
+            6.156234410784252,
+            6.104672032976281
+          ],
+          "GBM": [
+            6.105328619855939,
+            6.012040146515324
+          ]
+        },
+        "ganho_%": {
+          "RF": 0.837563587858936,
+          "GBM": 1.5279844730588188
+        },
+        "entra": true
+      }
+    },
+    "atributos": [
+      "ant1",
+      "pos1",
+      "ant2",
+      "pos2",
+      "ant3",
+      "pos3",
+      "dist_ant",
+      "dist_pos",
+      "interp",
+      "dia_ant",
+      "dia_pos",
+      "clim",
+      "hora_sin",
+      "hora_cos",
+      "diaano_sin",
+      "diaano_cos",
+      "viz_ibirapuera",
+      "viz_usp_ipen",
+      "viz_marginal_tiete",
+      "viz_sbc_centro",
+      "viz_pinheiros",
+      "viz_media",
+      "n_viz",
+      "mp10_ajustado",
+      "tem_mp10",
+      "no2",
+      "co",
+      "met_temp",
+      "met_ur",
+      "met_vv",
+      "met_u",
+      "met_v",
+      "mp10_aj_m2",
+      "mp10_aj_m1",
+      "mp10_aj_p1",
+      "mp10_aj_p2",
+      "mp10_variacao"
+    ],
+    "hiperparametros": {
+      "rf": {
+        "n_estimators": 676,
+        "max_depth": 26,
+        "min_samples_leaf": 4,
+        "max_features": 0.3425526358415777,
+        "max_samples": 0.45629258216935437
+      },
+      "gbm": {
+        "learning_rate": 0.011960311195595236,
+        "max_iter": 973,
+        "max_leaf_nodes": 88,
+        "max_depth": 5,
+        "min_samples_leaf": 146,
+        "l2_regularization": 0.27564861365004323
+      },
+      "mlp": {
+        "n_camadas": 1,
+        "neuronios_camada_0": 27,
+        "dropout": 0.40037228433776834,
+        "lr": 0.025032333105810642,
+        "weight_decay": 1.7934807211789783e-05
+      },
+      "lstm": {
+        "janela": 72,
+        "oculto": 64,
+        "camadas": 1,
+        "dropout": 0.0990507445424394,
+        "lr": 0.0022931950904571466,
+        "weight_decay": 0.000803127925811908
+      }
+    },
+    "rmse_fora_da_amostra": {
+      "RF": 6.070361501549096,
+      "GBM": 5.94681962047806,
+      "MLP": 6.270053417713606,
+      "LSTM": 6.417970800495398,
+      "IDW": 9.725580441463698,
+      "combinacao_pso": 5.812451262704522,
+      "combinacao_exata": 5.812451190775219
+    },
+    "pesos_pso": {
+      "RF": 6.6e-05,
+      "GBM": 0.571317,
+      "MLP": 0.121594,
+      "LSTM": 0.251484,
+      "IDW": 0.055539
+    },
+    "pesos_por_semente": [
+      [
+        3.6e-05,
+        0.571335,
+        0.121602,
+        0.251491,
+        0.055535
+      ],
+      [
+        6.6e-05,
+        0.571317,
+        0.121594,
+        0.251484,
+        0.055539
+      ],
+      [
+        5.2e-05,
+        0.571324,
+        0.121594,
+        0.251487,
+        0.055543
+      ],
+      [
+        1.9e-05,
+        0.571342,
+        0.121604,
+        0.251494,
+        0.055542
+      ],
+      [
+        6.3e-05,
+        0.571323,
+        0.121591,
+        0.251484,
+        0.055539
+      ]
+    ],
+    "pesos_slsqp": {
+      "RF": 0.0,
+      "GBM": 0.571348,
+      "MLP": 0.121612,
+      "LSTM": 0.251497,
+      "IDW": 0.055542
+    },
+    "autovalores_PtP_sobre_N": [
+      0.0132,
+      0.0238,
+      0.0586,
+      0.3349,
+      14.7989
+    ],
+    "maior_dif_pso_slsqp": 6.611412412138645e-05,
+    "ajuste_pso": {
+      "melhor_config": {
+        "n_particulas": 10,
+        "inercia": 0.4628828435218262,
+        "c1": 1.4407315520085255,
+        "c2": 1.957260001646995,
+        "topologia": "global",
+        "inercia_final": null,
+        "v_max": null,
+        "vizinhos": 2
+      },
+      "tentativas": 100,
+      "podadas": 22,
+      "classico": {
+        "J_media": -6.107041714863007,
+        "avaliacoes_ate_otimo_mediana": 1275.0,
+        "sementes_que_chegaram": 10,
+        "maior_dif_pesos_exato": 6.886556182300148e-05
+      },
+      "optuna": {
+        "J_media": -6.790155175342091,
+        "avaliacoes_ate_otimo_mediana": 470.0,
+        "sementes_que_chegaram": 9,
+        "maior_dif_pesos_exato": 0.0018428423502921398
+      },
+      "wilcoxon_p": 0.064453125,
+      "sementes_optuna_melhor": 8,
+      "dif_pesos_optuna_classico": 5.881967229956133e-05
+    }
+  }
+}
