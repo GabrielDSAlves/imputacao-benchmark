@@ -2,6 +2,15 @@
 
 Benchmark de imputação de MP2,5 horário em estações da CETESB. Define os dados, as lacunas de teste, a interface dos modelos, as métricas e o relatório.
 
+## Pergunta científica
+
+Combinar imputadores com pesos otimizados reduz o erro de imputação de MP2,5 horário em Congonhas em relação ao melhor imputador isolado, inclusive nas lacunas longas e nos picos de concentração?
+
+- Região: São Paulo, estação Congonhas (CETESB 73) e cinco estações vizinhas a até 15 km.
+- Período: 2011 a 2026. Treino até 2021 e teste de 2022 em diante.
+- Hipótese: as estações vizinhas e o MP10 trazem a informação que falta nas lacunas longas, onde a interpolação falha, e a combinação dos imputadores erra menos que cada um deles.
+- Relevância: falhas na série invalidam médias diárias (a CETESB exige 2/3 das horas) e reduzem os dados disponíveis para estudos de saúde e para a verificação dos padrões de qualidade do ar.
+
 ## Instalação
 
 ```bash
@@ -18,7 +27,7 @@ pip install -r requirements.txt
 
 ## Dados
 
-`data/pm25_estacoes_horario.csv` e `data/variaveis_extras_horario.csv`: médias horárias do QUALAR (CETESB), de 2011 a 2026. Para baixar de novo (precisa de cadastro):
+`data/pm25_estacoes_horario.csv` e `data/variaveis_extras_horario.csv`: médias horárias do QUALAR (CETESB), de 2011 a 2026. Estações, variáveis, unidades e limitações em `docs/dados.md`. Para baixar de novo (precisa de cadastro):
 
 ```bash
 uv run python scripts/baixar_qualar.py --pasta-saida data
@@ -87,6 +96,17 @@ Um modelo é uma classe com `name`, `fit(treino, simulador)` e `imputar(dados)`,
 ```bash
 uv run pytest
 ```
+
+## FAIR e reprodutibilidade
+
+| Princípio | Como é atendido |
+|---|---|
+| Encontrável | Repositório público com README, descrição dos dados (`docs/dados.md`) e do protocolo (`docs/protocolo.md`) |
+| Acessível | Dados no repositório e script de download do QUALAR; código sob licença MIT |
+| Interoperável | CSV com horário e unidades documentados; configuração em YAML; resultados em CSV, Markdown e JSON; modelos novos entram como plugins |
+| Reutilizável | Dependências em `requirements.txt` e `pyproject.toml`; sementes fixas; testes; `metadata.json` com versão do pacote e hashes dos dados e do gabarito |
+
+Para reproduzir os resultados: instalar, rodar `notebooks/02_imputacao-benchmark.ipynb` (ou `pm25impute rodar configs/benchmark_trabalho.yaml`) e conferir os hashes do `metadata.json`. Com a semente 1, o gabarito tem hash `sha256:9b5e98b5beac…`.
 
 ## Licença
 

@@ -1,0 +1,52 @@
+{
+  "origem": "Saídas do notebook 02 (execução no Kaggle, GPU Tesla T4)",
+  "pm25impute": "0.3.0",
+  "config": {
+    "dados": {
+      "fonte": "local",
+      "pasta": "/kaggle/working/dados",
+      "estacao_alvo": "congonhas"
+    },
+    "tarefa": {
+      "inicio_teste": "2022-01-01",
+      "frac_gabarito": 0.15,
+      "tamanho_max": 168,
+      "seed": 1
+    },
+    "modelos": [
+      {
+        "name": "pm25impute.modelos.referencia:InterpolacaoLinear",
+        "kwargs": {}
+      },
+      {
+        "name": "pm25impute_stackpso:StackPSO",
+        "kwargs": {
+          "trials_rf": 40,
+          "trials_gbm": 60,
+          "trials_mlp": 50,
+          "trials_lstm": 10,
+          "trials_pso": 100,
+          "ajustar_pso": true,
+          "seed": 1
+        }
+      }
+    ],
+    "referencia": "interpolacao_linear",
+    "n_boot": 1000,
+    "seed_boot": 1,
+    "min_horas_dia": 18,
+    "limite_diario": 15.0,
+    "saida": "/kaggle/working/resultados"
+  },
+  "horas_gabarito": 5859,
+  "lacunas_gabarito": 1936,
+  "hash_dados": "sha256:103ccfbb3a96…",
+  "hash_gabarito": "sha256:f93461f84f51…",
+  "dias_afetados": 1272,
+  "dias_perdidos_sem_imputar": 261,
+  "dias_acima_do_limite": 593,
+  "segundos_por_modelo": {
+    "interpolacao_linear": 0.0,
+    "stackpso": 8030.4
+  }
+}

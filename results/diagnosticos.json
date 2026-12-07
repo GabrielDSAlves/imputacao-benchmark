@@ -1,0 +1,135 @@
+{
+  "stackpso": {
+    "origem": "Saídas do notebook 02 valores com as casas decimais mostradas no notebook",
+    "pesos_pso": {
+      "RF": 6.6e-05,
+      "GBM": 0.571317,
+      "MLP": 0.121594,
+      "LSTM": 0.251484,
+      "IDW": 0.055539
+    },
+    "pesos_slsqp": {
+      "RF": 0.0,
+      "GBM": 0.5713,
+      "MLP": 0.1216,
+      "LSTM": 0.2515,
+      "IDW": 0.0555
+    },
+    "maior_dif_pso_slsqp": 6.6e-05,
+    "autovalores_PtP_sobre_N": [
+      0.0132,
+      0.0238,
+      0.0586,
+      0.3349,
+      14.7989
+    ],
+    "numero_de_condicao": 1119,
+    "rmse_fora_da_amostra": {
+      "RF": 6.07,
+      "GBM": 5.947,
+      "MLP": 6.27,
+      "LSTM": 6.418,
+      "IDW": 9.726,
+      "combinacao": 5.8125
+    },
+    "selecao_atributos": [
+      {
+        "grupo": "vizinhas",
+        "modelo": "RF",
+        "rmse_sem": 8.517,
+        "rmse_com": 6.748,
+        "ganho_%": 20.772,
+        "entra": "sim"
+      },
+      {
+        "grupo": "vizinhas",
+        "modelo": "GBM",
+        "rmse_sem": 8.533,
+        "rmse_com": 6.784,
+        "ganho_%": 20.494,
+        "entra": "sim"
+      },
+      {
+        "grupo": "extras",
+        "modelo": "RF",
+        "rmse_sem": 6.748,
+        "rmse_com": 6.156,
+        "ganho_%": 8.766,
+        "entra": "sim"
+      },
+      {
+        "grupo": "extras",
+        "modelo": "GBM",
+        "rmse_sem": 6.784,
+        "rmse_com": 6.105,
+        "ganho_%": 10.002,
+        "entra": "sim"
+      },
+      {
+        "grupo": "mp10_vizinho",
+        "modelo": "RF",
+        "rmse_sem": 6.156,
+        "rmse_com": 6.105,
+        "ganho_%": 0.838,
+        "entra": "sim"
+      },
+      {
+        "grupo": "mp10_vizinho",
+        "modelo": "GBM",
+        "rmse_sem": 6.105,
+        "rmse_com": 6.012,
+        "ganho_%": 1.528,
+        "entra": "sim"
+      }
+    ],
+    "hiperparametros": {
+      "Random Forest": {
+        "tentativas": 40,
+        "melhor_rmse_cv": 6.058,
+        "parametros (truncado no notebook)": "{'n_estimators': 676, 'max_depth': 26, 'min_sa..."
+      },
+      "GBM": {
+        "tentativas": 60,
+        "melhor_rmse_cv": 5.94,
+        "parametros (truncado no notebook)": "{'learning_rate': 0.01196, 'max_iter': 973, 'm..."
+      },
+      "MLP": {
+        "tentativas": 50,
+        "melhor_rmse_cv": 6.038,
+        "parametros (truncado no notebook)": "{'n_camadas': 1, 'neuronios_camada_0': 27, 'dr..."
+      },
+      "LSTM": {
+        "tentativas": 10,
+        "melhor_rmse_cv": 6.205,
+        "parametros (truncado no notebook)": "{'janela': 72, 'oculto': 64, 'camadas': 1, 'dr..."
+      }
+    },
+    "ajuste_pso": {
+      "tentativas": 100,
+      "podadas": 22,
+      "melhor_J_busca": -7.274,
+      "melhor_config": {
+        "n_particulas": "10",
+        "inercia": "0.463",
+        "c1": "1.441",
+        "c2": "1.957",
+        "topologia": "global",
+        "inercia_final": null,
+        "v_max": null,
+        "vizinhos": "2"
+      },
+      "classico": {
+        "J_media": -6.11,
+        "avaliacoes_ate_otimo_mediana": 1275.0,
+        "sementes_que_chegaram": "10 de 10"
+      },
+      "optuna": {
+        "J_media": -6.79,
+        "avaliacoes_ate_otimo_mediana": 470.0,
+        "sementes_que_chegaram": "9 de 10"
+      },
+      "wilcoxon_p": 0.0645,
+      "sementes_optuna_melhor": "8 de 10"
+    }
+  }
+}
