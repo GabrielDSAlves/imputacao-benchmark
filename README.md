@@ -2,7 +2,7 @@
 
 Benchmark de imputação de MP2,5 horário em estações da CETESB. Define os dados, as lacunas de teste, a interface dos modelos, as métricas e o relatório.
 
-## Instalação
+Instalação
 
 ```bash
 git clone https://github.com/<usuario>/pm25impute.git
@@ -11,7 +11,10 @@ uv sync --extra eda --extra download
 uv pip install -e plugins/stackpso    # só para rodar o método stackpso
 ```
 
-Sem uv: `pip install -e ".[eda,download]"` e `pip install -e plugins/stackpso`.
+Sem uv: 
+```bash 
+pip install -r requirements.txt
+```
 
 ## Dados
 
